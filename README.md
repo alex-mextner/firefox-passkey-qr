@@ -117,6 +117,12 @@ build on Ubuntu 26.04, and an actual phone scan. Report breakage as issues.
   shows a live `[ ] a Bluetooth proxy is online in Home Assistant` line (not a
   `check` failure: an offline proxy is transient); power the ESP32 back on.
   `ha-ble-vhci --scanners` and `journalctl --user -u ha-ble-vhci` say the same.
+* "Touch your security key" doorhanger although you have no key: the extension's
+  content scripts have no `all_frames`, so WebAuthn calls from a frame (Google
+  sign-in uses one) hit Firefox's native USB-token path and wait forever. Step 5
+  writes a `passkey-qr managed` block into `user.js` of the Firefox profile(s)
+  (`security.webauth.webauthn_enable_usbtoken`, `..._softtoken`, `u2f` = false);
+  other `user.js` lines are kept. No root needed; restart Firefox once to apply.
 * After step 4 log out and in once (D-Bus/systemd activation files).
 * Extension: restart Firefox once; if it does not work, allow all sites in `about:addons` -> credentialsd-helper -> Permissions.
 * Services: `journalctl --user -u xdg-desktop-portal -u xyz.iinuwa.credentialsd.Credentials`.
