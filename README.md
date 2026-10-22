@@ -111,6 +111,12 @@ build on Ubuntu 26.04, and an actual phone scan. Report breakage as issues.
 * `passkey-qr status` shows what is missing; the log is `~/.local/state/passkey-qr/latest.log`.
 * Bridge: `journalctl --user -u ha-ble-vhci`; `bluetoothctl list`; after being
   added to `plugdev`, log out and in once.
+* QR dialog hangs / "QR stopped working" with the bridge running: the ESP32
+  Bluetooth proxy is probably powered off or off Wi-Fi. The bridge stays up and
+  Home Assistant is fine, but the phone's advert never arrives. `passkey-qr status`
+  shows a live `[ ] a Bluetooth proxy is online in Home Assistant` line (not a
+  `check` failure: an offline proxy is transient); power the ESP32 back on.
+  `ha-ble-vhci --scanners` and `journalctl --user -u ha-ble-vhci` say the same.
 * After step 4 log out and in once (D-Bus/systemd activation files).
 * Extension: restart Firefox once; if it does not work, allow all sites in `about:addons` -> credentialsd-helper -> Permissions.
 * Services: `journalctl --user -u xdg-desktop-portal -u xyz.iinuwa.credentialsd.Credentials`.
